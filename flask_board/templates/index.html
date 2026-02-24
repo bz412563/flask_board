@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>歡迎來到留言板</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f4f4f9;}
+        .container { max-width: 400px; margin: auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px;}
+        button { width: 95%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;}
+        button:hover { background: #218838; }
+        .toggle-link { color: #007bff; cursor: pointer; text-decoration: underline; margin-top: 15px; display: inline-block;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>登入 / 註冊</h2>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul style="color: red; list-style-type: none; padding: 0;">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <div id="login-form">
+            <form method="POST">
+                <input type="hidden" name="action" value="login">
+                <input type="text" name="username" placeholder="帳號" required>
+                <input type="password" name="password" placeholder="密碼" required>
+                <button type="submit">登入</button>
+            </form>
+            <span class="toggle-link" onclick="toggleForm()">還沒有帳號？點此註冊</span>
+        </div>
+
+        <div id="register-form" style="display: none;">
+            <form method="POST">
+                <input type="hidden" name="action" value="register">
+                <input type="text" name="username" placeholder="設定帳號" required>
+                <input type="password" name="password" placeholder="設定密碼" id="reg-pwd" required>
+                <input type="text" name="nickname" placeholder="您的暱稱 (顯示在留言板)" required>
+                <button type="submit">註冊</button>
+            </form>
+            <span class="toggle-link" onclick="toggleForm()">已有帳號？點此登入</span>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm() {
+            let login = document.getElementById('login-form');
+            let register = document.getElementById('register-form');
+            if (login.style.display === 'none') {
+                login.style.display = 'block';
+                register.style.display = 'none';
+            } else {
+                login.style.display = 'none';
+                register.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

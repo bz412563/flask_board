@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>個人資訊</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px;}
+        .container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px;}
+        button { width: 95%; padding: 10px; background: #ffc107; color: #333; border: none; border-radius: 4px; cursor: pointer;}
+        button:hover { background: #e0a800; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>個人資訊設定</h2>
+        <p><strong>帳號：</strong> {{ user.username }}</p>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <p style="color: green; font-weight: bold;">{{ messages[0] }}</p>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>更改暱稱：</label>
+            <input type="text" name="nickname" value="{{ user.nickname }}">
+            
+            <label>更改密碼 (若不更改請留白)：</label>
+            <input type="password" name="password" placeholder="輸入新密碼">
+            
+            <button type="submit">儲存變更</button>
+        </form>
+        
+        <br>
+        <a href="{{ url_for('board') }}">返回留言板</a>
+    </div>
+</body>
+</html>
